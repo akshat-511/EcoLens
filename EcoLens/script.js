@@ -51,17 +51,14 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
     let eco_status = document.querySelector('.eco-status');
     let product_ingredient = document.getElementById('product-ingredient');
     let product_consequences = document.getElementById('product-consequences');
-    console.log("request is made to get product detail");
 
     const data = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`)
 
 
     const jsonData = await data.json();
-    console.log(jsonData);
 
     if (jsonData.status === 1) {
       const product = jsonData.product;
-      console.log(product);
 
       let ingredientDetail = '';
 
@@ -147,7 +144,7 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
 
     }
     else {
-      console.log("Product is not found")
+      alert("Product is not find")
     }
   }
 
@@ -158,7 +155,6 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
   const barcodeInput = document.getElementById('barcodeInput');
 
   barcodeEnter.addEventListener('click', () => {
-    console.log("clickeddddddddd")
     barcodeInput.classList.remove('hidden');
     barcodeEnter.innerHTML = 'Scan';
     barcodeEnter.classList.add('ManualScan');
@@ -191,7 +187,7 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
 
   scanBtn.addEventListener("click", () => {
     // ensure camera preview area is visible
-    console.log("clicked")
+    
     cameraPreview.classList.remove("hidden");
 
     scanProduct.classList.add('hidden');
