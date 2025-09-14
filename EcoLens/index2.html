@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco-Friendly Food & Grocery Scanner</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- link remix icon cdn  -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- link javascript -->
+  <script src="script.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+
+
+</head>
+
+<body class="bg-gray-50 font-sans">
+
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-6 py-4 bg-white shadow">
+    <div class="flex items-center space-x-2">
+      <div class="bg-green-600 text-white px-2 py-1 rounded">🌱</div>
+      <span class="font-bold text-lg text-green-700">EcoLens</span>
+    </div>
+    <nav class="hidden md:flex space-x-6 text-gray-700 w-2/5 flex justify-evenly items-center">
+      <a href="#" class="hover:text-green-600">Home</a>
+      <a href="#" class="hover:text-green-600">About</a>
+      <a href="#" class="hover:text-green-600">Features</a>
+    </nav>
+    <div>
+      <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Login</button>
+      <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Signup</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-12 px-6">
+    <h1 class="text-3xl md:text-4xl font-bold text-green-700 mb-4">Scan. Know. Choose Better.</h1>
+    <p class="text-gray-600 mb-6">Check eco-friendliness, ingredients, and impact of your groceries instantly.</p>
+    <button class="bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700">Start
+      Scanning</button>
+  </section>
+
+  <!-- Features Section -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-6 px-6 md:px-20 py-10">
+
+
+    <!-- Scan Product -->
+    <div class="bg-white shadow rounded-lg p-6 text-center">
+
+      <div class="scanProduct">
+        <div class="text-4xl mb-4"><i class="ri-camera-ai-line text-7xl"></i></div>
+        <h3 class="font-semibold mb-2">Scan Product</h3>
+
+        <button id="scanBtn" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 hover:cursor-pointer">
+          Start Scan
+        </button>
+      </div>
+
+      <div id="cameraPreview" class="hidden w-full max-h-54 mt-4 rounded overflow-hidden bg-black"></div>
+
+    </div>
+
+    <!-- Enter Barcode -->
+    <div class="bg-white shadow rounded-lg p-6 text-center">
+      <div class="text-4xl mb-4 "><i class="ri-barcode-line text-7xl"></i></div>
+      <h3 class="font-semibold mb-2">Enter Barcode Manually</h3>
+      <div class="flex space-x-2 justify-center">
+        <input type="text" name="barcode" class="hidden border-1 border-green-600 bg-gray-100 px-2" id="barcodeInput">
+        <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 hover:cursor-pointer"
+          id="barcodeEnterBtn">Enter barcode</button>
+      </div>
+    </div>
+
+
+    <!-- Upload Image -->
+    <!-- <div id="uploadArea"
+      class="bg-gray-100 border-2 border-dashed border-green-600 rounded-lg p-6 text-center cursor-pointer">
+      <div class="text-4xl mb-4"><i class="ri-file-upload-line text-7xl"></i></i></div>
+      <p class="text-gray-600">Drag & Drop image here or upload from gallery</p>
+      <input type="file" id="uploadInput" class="text-center text-gray-900 cursor-pointer bg-gray-300 border-1 border-gray-400 px-2 rounded-lg mt-2" accept="image/*">
+    </div> -->
+
+
+    <div id="uploadArea"
+      class="bg-gray-100 border-2 border-dashed border-green-600 rounded-lg p-6 text-center cursor-pointer">
+      <div class="uploadImage">
+        <div class="text-4xl mb-4">
+          <i class="ri-file-upload-line text-7xl"></i>
+        </div>
+        <p class="text-gray-600">Drag & Drop image here or upload from gallery</p>
+        <input type="file" id="uploadInput" class="border-1 border-gray-400 bg-gray-300 rounded-lg px-2 mt-2 w-4/6"
+          accept="image/*">
+      </div>
+      <div id="preview" class="mt-4 max-h-54 w-full object-cover overflow-hidden Scan-uploded-image"></div>
+    </div>
+  </section>
+
+
+  <!-- Product Result Section -->
+  <section class="px-6 md:px-20 py-10">
+    <div class="bg-white shadow rounded-lg p-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-6">
+        <div id="eco-score" class="font-bold text-xl px-6 py-6 rounded-full text-center">
+          Eco Score<br><span id="eco-score-value">--</span>
+        </div>
+        <div>
+          <h2 id="product-name" class="text-xl font-bold text-green-700">Product Name</h2>
+          <p id="product-brand" class="text-gray-700">Product brand</p>
+          <p class="text-gray-700">Eco Status: <span class="text-green-600 font-semibold eco-status">--</span></p>
+          <p id="product-ingredient" class="mt-2 text-gray-600"><strong>Ingredients:</strong> --</p>
+          <p id="product-consequences" class="mt-2 text-gray-600"><strong>Consequences:</strong> --</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Why to choose us Section -->
+  <section class="text-center px-6 md:px-20 py-10">
+    <h2 class="text-2xl font-bold text-green-700 mb-4">Why Choose Eco-Friendly Products?</h2>
+    <div class="flex flex-col md:flex-row justify-center gap-6 text-gray-700">
+      <div class="flex items-center space-x-2">
+        <li>Reduce carbon footprint</li>
+      </div>
+      <div class="flex items-center space-x-2">
+        <li>Supports sustainable brands</li>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="bg-white shadow px-6 py-6 text-center text-gray-600">
+    <div class="flex justify-center space-x-6 mb-4">
+      <a href="#" class="hover:text-green-600">About</a>
+      <a href="#" class="hover:text-green-600">Contact</a>
+      <a href="#" class="hover:text-green-600">Privacy Policy</a>
+    </div>
+    <div class="flex justify-center space-x-4 text-sm">
+      <a href="https://github.com/akshat-511" target="_blank" class="hover:text-green-600">github</a>
+      <a href="https://www.linkedin.com/in/akshat-singh-5b45602a3/" target="_blank" class="hover:text-green-600">linkedin</a>
+      <a href="https://www.instagram.com/akshat_singh_bais/" target="_blank" class="hover:text-green-600">instagram</a>
+    </div>
+    <p class="mt-4 text-sm">&copy; 2025 EcoScanner. All rights reserved.</p>
+  </footer>
+</body>
+
+</html>
