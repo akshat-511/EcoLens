@@ -20,23 +20,23 @@
 
 </head>
 
-<body class="bg-gray-50 font-sans">
+<body class="bg-green-50 font-sans">
 
 
   <!-- Header -->
-  <header class="flex justify-between items-center px-6 py-4 bg-white shadow">
+  <header class="flex justify-between items-center px-6 py-4 bg-green-600 shadow">
     <div class="flex items-center space-x-2">
-      <div class="bg-green-600 text-white px-2 py-1 rounded">🌱</div>
-      <span class="font-bold text-lg text-green-700">EcoLens</span>
+      <div class="bg-green-50 text-white px-2 py-1 rounded">🌱</div>
+      <span class="text-white text-lg ">EcoLens</span>
     </div>
-    <nav class="hidden md:flex space-x-6 text-gray-700 w-2/5 flex justify-evenly items-center">
-      <a href="#" class="hover:text-green-600">Home</a>
-      <a href="#" class="hover:text-green-600">About</a>
-      <a href="#" class="hover:text-green-600">Features</a>
+    <nav class="hidden md:flex space-x-6 text-white w-2/5 flex justify-evenly items-center">
+      <a href="#" class="hover:text-gray-900">Home</a>
+      <a href="#" class="hover:text-gray-900">About</a>
+      <a href="#" class="hover:text-gray-900">Features</a>
     </nav>
     <div>
-      <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Login</button>
-      <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Signup</button>
+      <!-- <button class="bg-green-600 text-white px-4 py-2 rounded-3xl hover:bg-green-700">Login</button>
+      <button class="bg-green-600 text-white px-4 py-2 rounded-3xl hover:bg-green-700">Signup</button> -->
     </div>
   </header>
 
@@ -44,7 +44,7 @@
   <section class="text-center py-12 px-6">
     <h1 class="text-3xl md:text-4xl font-bold text-green-700 mb-4">Scan. Know. Choose Better.</h1>
     <p class="text-gray-600 mb-6">Check eco-friendliness, ingredients, and impact of your groceries instantly.</p>
-    <button class="bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700">Start
+    <button class="bg-green-600 text-white px-6 py-3 rounded-3xl shadow hover:bg-green-700">Start
       Scanning</button>
   </section>
 
@@ -59,7 +59,7 @@
         <div class="text-4xl mb-4"><i class="ri-camera-ai-line text-7xl"></i></div>
         <h3 class="font-semibold mb-2">Scan Product</h3>
 
-        <button id="scanBtn" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 hover:cursor-pointer">
+        <button id="scanBtn" class="bg-green-600 text-white px-4 py-2 rounded-3xl hover:bg-green-700 hover:cursor-pointer">
           Start Scan
         </button>
       </div>
@@ -74,7 +74,7 @@
       <h3 class="font-semibold mb-2">Enter Barcode Manually</h3>
       <div class="flex space-x-2 justify-center">
         <input type="text" name="barcode" class="hidden border-1 border-green-600 bg-gray-100 px-2" id="barcodeInput">
-        <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 hover:cursor-pointer"
+        <button class="bg-green-600 text-white px-4 py-2 rounded-3xl hover:bg-green-700 hover:cursor-pointer"
           id="barcodeEnterBtn">Enter barcode</button>
       </div>
     </div>
@@ -100,6 +100,13 @@
           accept="image/*">
       </div>
       <div id="preview" class="mt-4 max-h-54 w-full object-cover overflow-hidden Scan-uploded-image"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="hidden loader w-full flex flex-col items-center ">
+      <img src="Loader.gif" alt="Loader...">
+      <p>Fetching...</p>
     </div>
   </section>
 
@@ -138,7 +145,7 @@
 
 
   <!-- Footer -->
-  <footer class="bg-white shadow px-6 py-6 text-center text-gray-600">
+  <footer class="bg-gray-800 shadow px-6 py-6 text-center text-white">
     <div class="flex justify-center space-x-6 mb-4">
       <a href="#" class="hover:text-green-600">About</a>
       <a href="#" class="hover:text-green-600">Contact</a>

@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  let loader = document.querySelector(".loader");
+
   // fall back gemini api call ----------------------
 
-async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
+async function geminiApiFallback(base64ImageData, fileType = "image/jpeg" , msg) {
   const userPrompt =
     "Find the barcode number in this image and return only the barcode number. If there is no barcode, return 'N/A'.";
   const apiKey = "YOUR_API_KEY";
@@ -13,7 +15,7 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
       {
         role: "user",
         parts: [
-          { text: userPrompt },
+          { text: msg || userPrompt},
           {
             inlineData: {
               mimeType: fileType,
@@ -42,8 +44,10 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
 
   async function getProductDetail(code) {
 
-
-
+    
+    
+    
+    loader.classList.remove('hidden')
     let product_brand = document.getElementById('product-brand');
     let product_name_ = document.getElementById('product-name');
     let eco_score = document.getElementById('eco-score-value');
@@ -51,6 +55,7 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
     let eco_status = document.querySelector('.eco-status');
     let product_ingredient = document.getElementById('product-ingredient');
     let product_consequences = document.getElementById('product-consequences');
+
 
     const data = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`)
 
@@ -68,11 +73,11 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
       const {carbohydrates , energy , fat , sodium , sugars , proteins} = product.nutriments;
 
 
-      if(carbohydrates || fat == 0){
+      if(carbohydrates || carbohydrates == 0){
         ingredientDetail += `Carbohydrates: ${carbohydrates} ,`;
       }
 
-      if(proteins || fat == 0){
+      if(proteins || proteins == 0){
         ingredientDetail += ` Proteins: ${proteins} , `
       }
 
@@ -142,9 +147,13 @@ async function geminiApiFallback(base64ImageData, fileType = "image/jpeg") {
 
       product_ingredient.innerHTML = `<strong>Ingredient: </strong>${ingredientDetail}`;
 
+
+      loader.classList.add('hidden')
+
     }
     else {
       alert("Product is not find")
+       loader.classList.add('hidden')
     }
   }
 
